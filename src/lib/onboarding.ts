@@ -134,7 +134,7 @@ export function useOnboardingMutations(tenantId: string) {
       const onboarding = { ...((current["onboarding"] as OnboardingSettings) ?? {}), ...patch };
       const { error: upErr } = await supabase
         .from("tenants")
-        .update({ settings: { ...current, onboarding } as Json })
+        .update({ settings: { ...current, onboarding } as NonNullable<Json> })
         .eq("id", tenantId);
       if (upErr) throw upErr;
     },
@@ -173,7 +173,7 @@ export function useOnboardingMutations(tenantId: string) {
       const config = {
         ...((existing?.config ?? {}) as Record<string, unknown>),
         ...(input.config ?? {}),
-      } as Json;
+      } as NonNullable<Json>;
       const connected_at = input.status === "connected" ? new Date().toISOString() : null;
 
       if (existing) {

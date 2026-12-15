@@ -17,8 +17,8 @@ export type PlanInput = {
   code: string;
   name: string;
   price_cents: number;
-  limits: Json;
-  features: Json;
+  limits: NonNullable<Json>;
+  features: NonNullable<Json>;
   active: boolean;
 };
 
